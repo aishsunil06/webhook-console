@@ -1,0 +1,7 @@
+bin/
+obj/
+out/*.log
+out/bench-smoke.json
+*.db
+*.db-wal
+*.db-shm

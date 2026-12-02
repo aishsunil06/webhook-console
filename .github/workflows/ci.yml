@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore -c Release -warnaserror
+
+      - name: Test
+        run: dotnet test --no-build -c Release --verbosity normal
+
+      # A short benchmark on every push, so a scheduling change that quietly
+      # reintroduces head-of-line blocking fails CI instead of being noticed
+      # the next time someone reruns the full study by hand.
+      - name: Benchmark smoke run
+        run: |
+          dotnet run --project bench/WebhookConsole.Bench -c Release --no-build -- \
+            --events 40 --repeats 1 --out out/ci-bench.json
+
+      - name: Assert isolation still holds
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          r = json.load(open("out/ci-bench.json"))
+          cells = {(c["Mode"], c["UnhealthyTimeoutRate"]): c for c in r["Isolation"]}
+          shared = cells[("shared-pool", 1.0)]["HealthyP50"]
+          per    = cells[("per-subscription", 1.0)]["HealthyP50"]
+          print(f"dead subscriber: shared p50={shared}ms per-subscription p50={per}ms")
+          # The effect is large; the threshold only has to catch its disappearance.
+          if shared < per * 2:
+              sys.exit(f"expected head-of-line blocking in the shared pool, got {shared} vs {per}")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench
+          path: out/ci-bench.json

@@ -1,0 +1,141 @@
+{
+  "Generated": "2026-12-02T17:15:50.3449123+00:00",
+  "TotalWorkers": 8,
+  "SubscriberCount": 4,
+  "TimeoutMs": 800,
+  "HealthyLatencyMs": 20,
+  "Isolation": [
+    {
+      "Mode": "shared-pool",
+      "UnhealthyTimeoutRate": 0,
+      "Repeats": 3,
+      "EventsPerSubscriber": 150,
+      "HealthyP50": 806.7,
+      "HealthyP95": 1548.7,
+      "HealthyP99": 1613.3,
+      "HealthyMax": 1613.3,
+      "HealthyDelivered": 450,
+      "UnhealthyP50": 806.7,
+      "UnhealthyDeadLettered": 0
+    },
+    {
+      "Mode": "per-subscription",
+      "UnhealthyTimeoutRate": 0,
+      "Repeats": 3,
+      "EventsPerSubscriber": 150,
+      "HealthyP50": 802.8,
+      "HealthyP95": 1501.7,
+      "HealthyP99": 1564,
+      "HealthyMax": 1564,
+      "HealthyDelivered": 450,
+      "UnhealthyP50": 802.8,
+      "UnhealthyDeadLettered": 0
+    },
+    {
+      "Mode": "shared-pool",
+      "UnhealthyTimeoutRate": 0.25,
+      "Repeats": 3,
+      "EventsPerSubscriber": 150,
+      "HealthyP50": 2312.5,
+      "HealthyP95": 5031,
+      "HealthyP99": 5269.6,
+      "HealthyMax": 5311.1,
+      "HealthyDelivered": 450,
+      "UnhealthyP50": 2436.7,
+      "UnhealthyDeadLettered": 1
+    },
+    {
+      "Mode": "per-subscription",
+      "UnhealthyTimeoutRate": 0.25,
+      "Repeats": 3,
+      "EventsPerSubscriber": 150,
+      "HealthyP50": 789.9,
+      "HealthyP95": 1500.1,
+      "HealthyP99": 1559.9,
+      "HealthyMax": 1559.9,
+      "HealthyDelivered": 450,
+      "UnhealthyP50": 11534.7,
+      "UnhealthyDeadLettered": 1
+    },
+    {
+      "Mode": "shared-pool",
+      "UnhealthyTimeoutRate": 0.5,
+      "Repeats": 3,
+      "EventsPerSubscriber": 150,
+      "HealthyP50": 6865.5,
+      "HealthyP95": 13046.8,
+      "HealthyP99": 14222,
+      "HealthyMax": 14328.3,
+      "HealthyDelivered": 450,
+      "UnhealthyP50": 7181.2,
+      "UnhealthyDeadLettered": 22
+    },
+    {
+      "Mode": "per-subscription",
+      "UnhealthyTimeoutRate": 0.5,
+      "Repeats": 3,
+      "EventsPerSubscriber": 150,
+      "HealthyP50": 789.4,
+      "HealthyP95": 1507.2,
+      "HealthyP99": 1570.2,
+      "HealthyMax": 1570.5,
+      "HealthyDelivered": 450,
+      "UnhealthyP50": 25999.7,
+      "UnhealthyDeadLettered": 19
+    },
+    {
+      "Mode": "shared-pool",
+      "UnhealthyTimeoutRate": 1,
+      "Repeats": 3,
+      "EventsPerSubscriber": 150,
+      "HealthyP50": 22757.2,
+      "HealthyP95": 43272,
+      "HealthyP99": 45620.4,
+      "HealthyMax": 45707.2,
+      "HealthyDelivered": 450,
+      "UnhealthyP50": 25153.4,
+      "UnhealthyDeadLettered": 150
+    },
+    {
+      "Mode": "per-subscription",
+      "UnhealthyTimeoutRate": 1,
+      "Repeats": 3,
+      "EventsPerSubscriber": 150,
+      "HealthyP50": 795.5,
+      "HealthyP95": 1506.3,
+      "HealthyP99": 1567.1,
+      "HealthyMax": 1567.1,
+      "HealthyDelivered": 450,
+      "UnhealthyP50": 93518.3,
+      "UnhealthyDeadLettered": 150
+    }
+  ],
+  "SkewCost": [
+    {
+      "Mode": "shared-pool",
+      "UnhealthyTimeoutRate": -1,
+      "Repeats": 3,
+      "EventsPerSubscriber": 600,
+      "HealthyP50": 792.2,
+      "HealthyP95": 1503.9,
+      "HealthyP99": 1564.6,
+      "HealthyMax": 1579.9,
+      "HealthyDelivered": 600,
+      "UnhealthyP50": 0,
+      "UnhealthyDeadLettered": 0
+    },
+    {
+      "Mode": "per-subscription",
+      "UnhealthyTimeoutRate": -1,
+      "Repeats": 3,
+      "EventsPerSubscriber": 600,
+      "HealthyP50": 3143.1,
+      "HealthyP95": 5977.2,
+      "HealthyP99": 6230.9,
+      "HealthyMax": 6291.5,
+      "HealthyDelivered": 600,
+      "UnhealthyP50": 0,
+      "UnhealthyDeadLettered": 0
+    }
+  ]
+}
